@@ -1020,7 +1020,7 @@ msgstr "相机启动中"
 
 #: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "checking..."
-msgstr "正在查找..."
+msgstr "正在检查更新..."
 
 #: openpilot/selfdrive/ui/widgets/prime.py
 msgid "comma prime"
