@@ -72,16 +72,18 @@ def run(cmd: list[str], cwd: str | None = None) -> str:
 
 
 def format_download_speed(progress_line: str) -> str | None:
-  match = re.search(r"(?P<speed>\d+(?:\.\d+)?)\s*(?P<unit>[KMG]i?B)/s", progress_line, re.IGNORECASE)
+  match = re.search(r"(?P<speed>\d+(?:\.\d+)?)\s*(?P<unit>[KMG]?i?B|bytes?)/s", progress_line, re.IGNORECASE)
   if match is None:
     return None
 
-  units = {"kb": 1024, "kib": 1024, "mb": 1024**2, "mib": 1024**2, "gb": 1024**3, "gib": 1024**3}
+  units = {"b": 1, "byte": 1, "bytes": 1, "kb": 1024, "kib": 1024,
+           "mb": 1024**2, "mib": 1024**2, "gb": 1024**3, "gib": 1024**3}
   bytes_per_second = float(match.group("speed")) * units[match.group("unit").lower()]
   kilobytes_per_second = bytes_per_second / 1024
   if kilobytes_per_second >= 1024:
     return f"{kilobytes_per_second / 1024:.1f}MB/s"
-  return f"{max(round(kilobytes_per_second), 1)}KB/s"
+  rounded_speed = 0 if bytes_per_second == 0 else max(round(kilobytes_per_second), 1)
+  return f"{rounded_speed}KB/s"
 
 
 def set_consistent_flag(consistent: bool) -> None:
