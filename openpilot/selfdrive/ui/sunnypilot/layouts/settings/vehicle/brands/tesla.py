@@ -49,8 +49,19 @@ class TeslaSettings(BrandSettings):
       "",
       param="TeslaAutoSpeedLimit",
     )
+    self.auto_speed_limit_step = multiple_button_item_sp(
+      title=tr("Automatic Speed Limit Adjustment Step"),
+      description=tr(
+        "Uses the vehicle's displayed speed units. At 5, the set speed aligns to a multiple of 5, then adjusts by 5; "
+        "the final remainder is adjusted by 1."
+      ),
+      buttons=[lambda: tr("1"), lambda: tr("5")],
+      param="TeslaAutoSpeedLimitStep",
+      inline=False,
+    )
     self.items = [self.coop_steering_toggle, self.mads_screen_button, self.traffic_control_toggle,
-                  self.traffic_stop_reference, self.traffic_control_max_speed, self.auto_speed_limit_toggle]
+                  self.traffic_stop_reference, self.traffic_control_max_speed, self.auto_speed_limit_toggle,
+                  self.auto_speed_limit_step]
 
   def update_settings(self):
     coop_steering_desc = (
@@ -94,3 +105,6 @@ class TeslaSettings(BrandSettings):
     self.auto_speed_limit_toggle.set_description(auto_speed_limit_desc)
     self.auto_speed_limit_toggle.set_visible(has_vehicle_bus and ui_state.has_longitudinal_control)
     self.auto_speed_limit_toggle.action_item.set_enabled(ui_state.is_offroad())
+    auto_speed_limit_enabled = ui_state.params.get_bool("TeslaAutoSpeedLimit")
+    self.auto_speed_limit_step.set_visible(has_vehicle_bus and ui_state.has_longitudinal_control and auto_speed_limit_enabled)
+    self.auto_speed_limit_step.action_item.set_enabled(ui_state.is_offroad())

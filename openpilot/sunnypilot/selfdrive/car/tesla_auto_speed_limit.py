@@ -30,8 +30,6 @@ SPEED_AUTO_RESUME_GESTURE_NS = 1_500_000_000
 PLAN_MAX_AGE_NS = 200_000_000
 PLAN_FUTURE_SKEW_NS = 50_000_000
 PARAMS_READ_INTERVAL_NS = 100_000_000
-MAX_EXPECTED_TICK_DELTA = 2
-
 KPH_TO_MS = 1. / 3.6
 MPH_TO_MS = 0.44704
 UNIT_TO_MS = {"KPH": KPH_TO_MS, "MPH": MPH_TO_MS}
@@ -40,11 +38,11 @@ SET_SPEED_RANGE = {"KPH": (30, 140), "MPH": (18, 85)}
 
 
 def create_speed_wheel_frame(template: bytes, tick: int) -> bytes:
-  """The idle mux 1 frame with VCLEFT_swcRightScrollTicks set to tick (+1 or -1)"""
+  """The idle mux 1 frame with VCLEFT_swcRightScrollTicks set to 1-5 ticks in either direction."""
   if len(template) != 8 or (template[0] & 0x03) != 1 or (template[3] & 0x3F) != 0:
     raise ValueError("Tesla speed wheel template must be an idle 0x3C2 mux 1 frame")
-  if tick not in (-1, 1):
-    raise ValueError("Tesla speed wheel tick must be -1 or +1")
+  if tick == 0 or not -5 <= tick <= 5:
+    raise ValueError("Tesla speed wheel tick must be between -5 and -1, or between +1 and +5")
   data = bytearray(template)
   data[3] = (data[3] & 0xC0) | (tick & 0x3F)
   return bytes(data)
@@ -72,6 +70,7 @@ class TeslaAutoSpeedLimit:
     self._wheel_event: str | None = None
 
     self._assist_mode = int(self.params.get("SpeedLimitMode", return_default=True) or 0) == Mode.assist
+    self.speed_step = 1
     self._params_thread_active = False
     self._mode_read_nanos: int | None = None
 
@@ -92,6 +91,7 @@ class TeslaAutoSpeedLimit:
     self.pending_since_nanos = 0
     self.pending_direction = 0
     self.pending_speed_display = 0
+    self.pending_tick = 0
 
   def _reset(self) -> None:
     # gating and target loss keep the driver's override
@@ -144,6 +144,7 @@ class TeslaAutoSpeedLimit:
     """Called from card's 10 Hz params_thread so the 100 Hz CAN loop does no Params I/O."""
     self._params_thread_active = True
     self._assist_mode = int(self.params.get("SpeedLimitMode", return_default=True) or 0) == Mode.assist
+    self.speed_step = 5 if int(self.params.get("TeslaAutoSpeedLimitStep", return_default=True) or 0) == 1 else 1
 
   def _update_mode(self, now_nanos: int) -> None:
     if self._params_thread_active:
@@ -151,6 +152,7 @@ class TeslaAutoSpeedLimit:
     if self._mode_read_nanos is None or now_nanos - self._mode_read_nanos >= PARAMS_READ_INTERVAL_NS:
       self._mode_read_nanos = now_nanos
       self._assist_mode = int(self.params.get("SpeedLimitMode", return_default=True) or 0) == Mode.assist
+      self.speed_step = 5 if int(self.params.get("TeslaAutoSpeedLimitStep", return_default=True) or 0) == 1 else 1
 
   @staticmethod
   def _plan_target(sm, now_nanos: int) -> float | None:
@@ -259,13 +261,14 @@ class TeslaAutoSpeedLimit:
       if feedback_delta == 0 and not feedback_timed_out:
         return []
       expected_dir = self.pending_direction
+      expected_tick = self.pending_tick
       self._reset_pending()
       if feedback_delta == 0:
         self.feedback_blocked_signature = signature
         self.feedback_retry_after_nanos = now_nanos + FEEDBACK_RETRY_COOLDOWN_NS
         return []
       signed_delta = feedback_delta * expected_dir
-      if signed_delta <= 0 or signed_delta > MAX_EXPECTED_TICK_DELTA:
+      if signed_delta <= 0 or signed_delta > expected_tick + 1:
         # Incompatible speed jump (e.g. driver changed speed on screen): latch manual override
         self.manual_override_active = True
         self.remaining_steps = 0
@@ -293,9 +296,29 @@ class TeslaAutoSpeedLimit:
     if self._template is None or now_nanos - self._template_nanos > TEMPLATE_MAX_AGE_NS:
       return []
 
-    direction = 1 if self.remaining_steps > 0 else -1
+    direction = self._next_tick(current_display, target_display, self.speed_step)
     self.last_tx_nanos = now_nanos
     self.pending_since_nanos = now_nanos
-    self.pending_direction = direction
+    self.pending_direction = 1 if direction > 0 else -1
     self.pending_speed_display = current_display
+    self.pending_tick = abs(direction)
     return [CanData(SWITCH_STATUS_ADDR, create_speed_wheel_frame(self._template, direction), VEHICLE_BUS)]
+
+  @staticmethod
+  def _next_tick(current_display: int, target_display: int, step: int) -> int:
+    """Align to a 5-unit boundary in one multi-tick frame, then use 5-unit ticks."""
+    difference = target_display - current_display
+    if difference == 0:
+      return 0
+    if step != 5:
+      return 1 if difference > 0 else -1
+
+    remainder = current_display % 5
+    if remainder:
+      boundary_delta = (5 - remainder) if difference > 0 else -remainder
+      if abs(boundary_delta) <= abs(difference):
+        return boundary_delta
+      return 1 if difference > 0 else -1
+    if abs(difference) < 5:
+      return 1 if difference > 0 else -1
+    return 5 if difference > 0 else -5
