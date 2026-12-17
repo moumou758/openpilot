@@ -90,13 +90,16 @@ class TestTeslaAutoSpeedLimit(unittest.TestCase):
     return []
 
   def apply_tick(self, sends, unit_display=1, unit=KPH_TO_MS):
-    tick = 1 if (sends[0].dat[3] & 0x3F) == 1 else -1
+    raw_tick = sends[0].dat[3] & 0x3F
+    tick = raw_tick if raw_tick < 0x20 else raw_tick - 0x40
     self.CS.cruiseState.speedCluster += tick * unit_display * unit
 
   # template and encoding
   def test_tick_encoding(self):
     self.assertEqual(create_speed_wheel_frame(TEMPLATE, 1), tick_frame(1))
     self.assertEqual(create_speed_wheel_frame(TEMPLATE, -1), tick_frame(0x3F))
+    self.assertEqual(create_speed_wheel_frame(TEMPLATE, 5), tick_frame(5))
+    self.assertEqual(create_speed_wheel_frame(TEMPLATE, -5), tick_frame(0x3B))
     for bad in (tick_frame(1), bytes(8), TEMPLATE[:7]):
       with self.assertRaises(ValueError):
         create_speed_wheel_frame(bad, 1)
@@ -113,6 +116,25 @@ class TestTeslaAutoSpeedLimit(unittest.TestCase):
   def test_down_tick(self):
     self.set_display(100, 80)
     self.assertEqual(self.run_until_tx()[0].dat, tick_frame(0x3F))
+
+  def test_five_step_alignment_and_ticks(self):
+    self.assertEqual(self.ctrl._next_tick(82, 100, 5), 1)  # align upward to 85
+    self.assertEqual(self.ctrl._next_tick(83, 70, 5), -1)  # align downward to 80
+    self.assertEqual(self.ctrl._next_tick(85, 100, 5), 5)
+    self.assertEqual(self.ctrl._next_tick(80, 65, 5), -5)
+    self.assertEqual(self.ctrl._next_tick(80, 83, 5), 1)  # don't overshoot target
+    self.assertEqual(self.ctrl._next_tick(85, 82, 5), -1)  # exact final remainder
+
+    self.params.values["TeslaAutoSpeedLimitStep"] = 1
+    self.ctrl.update_params()
+    self.set_display(85, 100)
+    self.assertEqual(self.run_until_tx()[0].dat, tick_frame(5))
+
+  def test_five_step_final_remainder_is_one_tick(self):
+    self.params.values["TeslaAutoSpeedLimitStep"] = 1
+    self.ctrl.update_params()
+    self.set_display(85, 87)
+    self.assertEqual(self.run_until_tx()[0].dat, tick_frame(1))
 
   def test_tx_echo_and_other_buses_ignored(self):
     for src in (VEHICLE_BUS | 0x80, 0, 2):
