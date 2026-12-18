@@ -1602,6 +1602,16 @@ msgstr "该功能独立于“巡航”菜单中的“速度限制”运行；当
 msgid "Scrolling the wheel yourself pauses it. Scroll in the opposite direction within 1.5 s, or re-engage, to resume."
 msgstr "手动滚动滚轮会暂停该功能。在1.5秒内向相反方向滚动滚轮，或重新开启acc，即可恢复。"
 
+msgid "Automatic Speed Limit Adjustment Step"
+msgstr "自动限速调节步长"
+
+msgid ""
+"Uses the vehicle's displayed speed units. At 5, the set speed aligns to a multiple of 5, then adjusts by 5; "
+"the final remainder is adjusted by 1."
+msgstr ""
+"使用车辆当前显示的速度单位。当设为5时，设定速度会先对齐到5的倍数，然后以5为单位进行调节；"
+"最后的余数部分以1为单位进行调节。"
+
 msgid "Offset Maximum Speed"
 msgstr "最高车速偏移"
 
