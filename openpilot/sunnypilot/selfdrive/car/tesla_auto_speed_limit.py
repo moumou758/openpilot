@@ -38,11 +38,11 @@ SET_SPEED_RANGE = {"KPH": (30, 140), "MPH": (18, 85)}
 
 
 def create_speed_wheel_frame(template: bytes, tick: int) -> bytes:
-  """The idle mux 1 frame with VCLEFT_swcRightScrollTicks set to +/-1 or +/-5."""
+  """The idle mux 1 frame with VCLEFT_swcRightScrollTicks set to 1-5 ticks in either direction."""
   if len(template) != 8 or (template[0] & 0x03) != 1 or (template[3] & 0x3F) != 0:
     raise ValueError("Tesla speed wheel template must be an idle 0x3C2 mux 1 frame")
-  if tick not in (-5, -1, 1, 5):
-    raise ValueError("Tesla speed wheel tick must be -1, +1, -5, or +5")
+  if tick == 0 or not -5 <= tick <= 5:
+    raise ValueError("Tesla speed wheel tick must be between -5 and -1, or between +1 and +5")
   data = bytearray(template)
   data[3] = (data[3] & 0xC0) | (tick & 0x3F)
   return bytes(data)
@@ -306,14 +306,19 @@ class TeslaAutoSpeedLimit:
 
   @staticmethod
   def _next_tick(current_display: int, target_display: int, step: int) -> int:
-    """Align to a 5-unit boundary, then use 5-unit ticks without overshooting the target."""
+    """Align to a 5-unit boundary in one multi-tick frame, then use 5-unit ticks."""
     difference = target_display - current_display
-    if step != 5 or abs(difference) < 5:
+    if difference == 0:
+      return 0
+    if step != 5:
       return 1 if difference > 0 else -1
 
     remainder = current_display % 5
     if remainder:
       boundary_delta = (5 - remainder) if difference > 0 else -remainder
       if abs(boundary_delta) <= abs(difference):
-        return 1 if difference > 0 else -1
+        return boundary_delta
+      return 1 if difference > 0 else -1
+    if abs(difference) < 5:
+      return 1 if difference > 0 else -1
     return 5 if difference > 0 else -5

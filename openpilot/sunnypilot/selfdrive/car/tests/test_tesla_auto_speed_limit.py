@@ -100,11 +100,14 @@ class TestTeslaAutoSpeedLimit(unittest.TestCase):
     self.assertEqual(create_speed_wheel_frame(TEMPLATE, -1), tick_frame(0x3F))
     self.assertEqual(create_speed_wheel_frame(TEMPLATE, 5), tick_frame(5))
     self.assertEqual(create_speed_wheel_frame(TEMPLATE, -5), tick_frame(0x3B))
+    self.assertEqual(create_speed_wheel_frame(TEMPLATE, 3), tick_frame(3))
+    self.assertEqual(create_speed_wheel_frame(TEMPLATE, -3), tick_frame(0x3D))
     for bad in (tick_frame(1), bytes(8), TEMPLATE[:7]):
       with self.assertRaises(ValueError):
         create_speed_wheel_frame(bad, 1)
-    with self.assertRaises(ValueError):
-      create_speed_wheel_frame(TEMPLATE, 2)
+    for bad_tick in (0, 6, -6):
+      with self.subTest(tick=bad_tick), self.assertRaises(ValueError):
+        create_speed_wheel_frame(TEMPLATE, bad_tick)
 
   def test_template_capture_and_up_tick(self):
     sends = self.run_until_tx()
@@ -118,12 +121,14 @@ class TestTeslaAutoSpeedLimit(unittest.TestCase):
     self.assertEqual(self.run_until_tx()[0].dat, tick_frame(0x3F))
 
   def test_five_step_alignment_and_ticks(self):
-    self.assertEqual(self.ctrl._next_tick(82, 100, 5), 1)  # align upward to 85
-    self.assertEqual(self.ctrl._next_tick(83, 70, 5), -1)  # align downward to 80
+    self.assertEqual(self.ctrl._next_tick(82, 100, 5), 3)  # align upward to 85 in one frame
+    self.assertEqual(self.ctrl._next_tick(83, 70, 5), -3)  # align downward to 80 in one frame
     self.assertEqual(self.ctrl._next_tick(85, 100, 5), 5)
     self.assertEqual(self.ctrl._next_tick(80, 65, 5), -5)
     self.assertEqual(self.ctrl._next_tick(80, 83, 5), 1)  # don't overshoot target
+    self.assertEqual(self.ctrl._next_tick(82, 84, 5), 1)  # target is before the next 5-unit boundary
     self.assertEqual(self.ctrl._next_tick(85, 82, 5), -1)  # exact final remainder
+    self.assertEqual(self.ctrl._next_tick(82, 82, 5), 0)
 
     self.params.values["TeslaAutoSpeedLimitStep"] = 1
     self.ctrl.update_params()
