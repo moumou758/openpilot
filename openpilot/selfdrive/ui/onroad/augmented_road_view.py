@@ -10,6 +10,7 @@ from openpilot.selfdrive.ui.onroad.hud_renderer import HudRenderer
 from openpilot.selfdrive.ui.onroad.model_renderer import ModelRenderer
 from openpilot.selfdrive.ui.onroad.cameraview import CameraView
 from openpilot.system.ui.lib.application import gui_app
+from openpilot.common.hardware import HARDWARE
 from openpilot.common.transformations.camera import DEVICE_CAMERAS, DeviceCameraConfig, view_frame_from_device_frame
 from openpilot.common.transformations.orientation import rot_from_euler
 
@@ -57,6 +58,12 @@ class AugmentedRoadView(CameraView, AugmentedRoadViewSP):
     self.alert_renderer = AlertRenderer()
     self.driver_state_renderer = DriverStateRenderer()
 
+    self._confidence_ball = None
+    if HARDWARE.get_device_type() in ("tizi", "tici"):
+      # Import lazily: the Mici ball's Sunnypilot color helper imports this module's BORDER_COLORS.
+      from openpilot.selfdrive.ui.mici.onroad.confidence_ball import ConfidenceBall
+      self._confidence_ball = ConfidenceBall()
+
   def _render(self, rect):
     # Only render when system is started to avoid invalid data access
     if not ui_state.started:
@@ -90,6 +97,11 @@ class AugmentedRoadView(CameraView, AugmentedRoadViewSP):
     # Draw all UI overlays
     self.model_renderer.render(self._content_rect)
     # AugmentedRoadViewSP.update_fade_out_bottom_overlay(self, self._content_rect)
+
+    # Keep the confidence ball below HUD-side panels so their values remain legible.
+    if self._confidence_ball is not None:
+      self._confidence_ball.render(self._content_rect)
+
     self._hud_renderer.render(self._content_rect)
     self.alert_renderer.render(self._content_rect)
     self.driver_state_renderer.render(self._content_rect)
