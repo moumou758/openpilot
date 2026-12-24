@@ -1,3 +1,5 @@
+from datetime import datetime, timedelta, timezone
+
 import raylib_nb as rl
 
 from openpilot.selfdrive.ui.ui_state import ui_state
@@ -7,6 +9,9 @@ from openpilot.system.ui.lib.text_measure import measure_text_cached
 from openpilot.system.ui.lib.wrap_text import wrap_text
 from openpilot.system.ui.widgets import Widget
 from openpilot.system.ui.widgets.label import gui_label
+
+BEIJING_TZ = timezone(timedelta(hours=8), "Asia/Shanghai")
+CLOCK_VALID_AFTER = datetime(2026, 12, 10, tzinfo=BEIJING_TZ)
 
 
 class PrimeWidget(Widget):
@@ -30,11 +35,15 @@ class PrimeWidget(Widget):
     w = rect.width - 160
 
     # Title
-    gui_label(rl.Rectangle(x, y, w, 90), tr("Upgrade Now"), 75, font_weight=FontWeight.BOLD)
+    now = datetime.now(BEIJING_TZ)
+    weekdays = ("周一", "周二", "周三", "周四", "周五", "周六", "周日")
+    time_text = (f"{now:%H:%M:%S} {weekdays[now.weekday()]} {now:%Y年%m月%d日}"
+           if now >= CLOCK_VALID_AFTER else "系统时间尚未同步")
+    font = gui_app.font(FontWeight.NORMAL)
+    rl.draw_text_ex(font, time_text, rl.Vector2(x, y), 56, 0, rl.WHITE)
 
     # Description with wrapping
     desc_y = y + 140
-    font = gui_app.font(FontWeight.NORMAL)
     wrapped_text = "\n".join(wrap_text(font, tr("Become a comma prime member at connect.comma.ai"), 56, int(w)))
     text_size = measure_text_cached(font, wrapped_text, 56)
     rl.draw_text_ex(font, wrapped_text, rl.Vector2(x, desc_y), 56, 0, rl.WHITE)
