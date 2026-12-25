@@ -1,5 +1,6 @@
 import raylib_nb as rl
 from dataclasses import dataclass
+from datetime import datetime, timedelta, timezone
 from openpilot.common.constants import CV
 from openpilot.selfdrive.ui.ui_state import ui_state, UIStatus
 from openpilot.system.ui.lib.application import gui_app, FontWeight
@@ -11,6 +12,10 @@ from openpilot.system.ui.widgets import Widget
 SET_SPEED_NA = 255
 KM_TO_MILE = 0.621371
 CRUISE_DISABLED_CHAR = '–'
+BEIJING_TZ = timezone(timedelta(hours=8), "Asia/Shanghai")
+CLOCK_VALID_AFTER = datetime(2026, 12, 10, tzinfo=BEIJING_TZ)
+CLOCK_FONT_SIZE = 75
+BOTTOM_DEV_UI_HEIGHT = 61
 
 
 @dataclass(frozen=True)
@@ -103,6 +108,38 @@ class HudRenderer(Widget):
       self._draw_set_speed(rect)
 
     self._draw_current_speed(rect)
+    self._draw_system_clock(rect)
+
+  def _draw_system_clock(self, rect: rl.Rectangle) -> None:
+    now = datetime.now(BEIJING_TZ)
+    if now < CLOCK_VALID_AFTER:
+      return
+
+    weekdays = ("周一", "周二", "周三", "周四", "周五", "周六", "周日")
+    time_text = now.strftime("%H:%M")
+    weekday_text = weekdays[now.weekday()]
+    date_text = now.strftime("%Y-%m-%d")
+    time_size = measure_text_cached(self._font_bold, time_text, CLOCK_FONT_SIZE)
+    weekday_font_size = 50
+    weekday_size = measure_text_cached(self._font_bold, weekday_text, weekday_font_size)
+    time_space_width = measure_text_cached(self._font_bold, " ", CLOCK_FONT_SIZE).x
+    time_row_width = time_size.x + time_space_width + weekday_size.x
+    date_font_size = 60
+    date_size = measure_text_cached(self._font_bold, date_text, date_font_size)
+
+    left_x = rect.x + 40
+    clock_width = max(time_row_width, date_size.x)
+    time_x = left_x + (clock_width - time_row_width) / 2
+    weekday_x = time_x + time_size.x + time_space_width
+    date_x = left_x + (clock_width - date_size.x) / 2
+    date_y = rect.y + rect.height - BOTTOM_DEV_UI_HEIGHT - 40 - date_size.y
+    time_y = date_y - 12 - time_size.y
+    weekday_y = time_y + time_size.y - weekday_size.y - 12
+    clock_color = rl.Color(255, 255, 255, 200)
+
+    rl.draw_text_ex(self._font_bold, time_text, rl.Vector2(time_x, time_y), CLOCK_FONT_SIZE, 0, clock_color)
+    rl.draw_text_ex(self._font_bold, weekday_text, rl.Vector2(weekday_x, weekday_y), weekday_font_size, 0, clock_color)
+    rl.draw_text_ex(self._font_bold, date_text, rl.Vector2(date_x, date_y), date_font_size, 0, clock_color)
 
   def _draw_set_speed(self, rect: rl.Rectangle) -> None:
     """Draw the MAX speed indicator box."""
