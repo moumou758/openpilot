@@ -4,10 +4,15 @@ Copyright (c) 2021-, Haibin Wen, sunnypilot, and a number of other contributors.
 This file is part of sunnypilot and is licensed under the MIT License.
 See the LICENSE.md file in the root directory for more details.
 """
+import math
+
 import raylib_nb as rl
 
+from openpilot.common.filter_simple import FirstOrderFilter
+from openpilot.common.hardware import HARDWARE
 from openpilot.common.constants import CV
-from openpilot.selfdrive.ui.mici.onroad.torque_bar import TorqueBar
+from openpilot.selfdrive.ui.mici.onroad import glow_highlight_texture
+from openpilot.selfdrive.ui.mici.onroad.torque_bar import TORQUE_ANGLE_SPAN, TorqueBar
 from openpilot.selfdrive.ui.sunnypilot.onroad.developer_ui import DeveloperUiRenderer, DeveloperUiState, get_bottom_dev_ui_offset
 from openpilot.selfdrive.ui.sunnypilot.onroad.road_name import RoadNameRenderer
 from openpilot.selfdrive.ui.sunnypilot.onroad.rocket_fuel import RocketFuel
@@ -23,6 +28,10 @@ from openpilot.system.ui.lib.multilang import tr
 from openpilot.system.ui.lib.text_measure import measure_text_cached
 
 SLA_ACTIVE_COLOR = rl.Color(0x91, 0x9b, 0x95, 0xff)
+TORQUE_BAR_SCALE = 3.0
+STEERING_WHEEL_SIZE = 52 * int(TORQUE_BAR_SCALE)
+STEERING_WHEEL_GAP = 20 * TORQUE_BAR_SCALE
+STEERING_WHEEL_BOTTOM_MARGIN = 10 * TORQUE_BAR_SCALE
 
 
 class HudRendererSP(HudRenderer):
@@ -36,7 +45,11 @@ class HudRendererSP(HudRenderer):
     self.turn_signal_controller = TurnSignalController()
     self.circular_alerts_renderer = CircularAlertsRenderer()
     self.speed_renderer = SpeedRenderer()
-    self._torque_bar = TorqueBar(scale=3.0, always=True)
+    self._torque_bar = TorqueBar(scale=TORQUE_BAR_SCALE, always=True)
+    self._show_steering_wheel = HARDWARE.get_device_type() in ("tizi", "tici")
+    self._steering_wheel = gui_app.texture("icons_mici/wheel.png", STEERING_WHEEL_SIZE, STEERING_WHEEL_SIZE) if self._show_steering_wheel else None
+    self._steering_wheel_highlight = glow_highlight_texture("icons_mici/wheel.png", STEERING_WHEEL_SIZE) if self._show_steering_wheel else None
+    self._steering_wheel_angle_filter = FirstOrderFilter(0, 0.1, 1 / gui_app.target_fps)
 
     self.pcm_cruise_speed: bool = True
     self.show_icbm_status: bool = False
@@ -136,6 +149,8 @@ class HudRendererSP(HudRenderer):
       if ui_state.developer_ui in (DeveloperUiState.BOTTOM, DeveloperUiState.BOTH):
         torque_rect = rl.Rectangle(rect.x, rect.y, rect.width, rect.height - get_bottom_dev_ui_offset())
       self._torque_bar.render(torque_rect)
+      if ui_state.status not in (UIStatus.DISENGAGED, UIStatus.LONG_ONLY):
+        self._draw_steering_wheel(torque_rect)
 
     self.developer_ui.render(rect)
     self.road_name_renderer.render(rect)
@@ -144,3 +159,24 @@ class HudRendererSP(HudRenderer):
     self.turn_signal_controller.render(rect)
     self.circular_alerts_renderer.render(rect)
     self.rocket_fuel.render(rect, ui_state.sm)
+
+  def _draw_steering_wheel(self, rect: rl.Rectangle) -> None:
+    wheel = self._steering_wheel
+    if wheel is None or self._steering_wheel_highlight is None:
+      return
+
+    arc_span = TORQUE_ANGLE_SPAN * min(1.0, rect.width / (476.0 * TORQUE_BAR_SCALE))
+    arc_half_width = 1200 * TORQUE_BAR_SCALE * math.sin(math.radians(arc_span / 2))
+    center_x = rect.x + rect.width / 2 - arc_half_width - STEERING_WHEEL_GAP - wheel.width / 2
+    center_y = rect.y + rect.height - STEERING_WHEEL_BOTTOM_MARGIN - wheel.height / 2 - 20
+    rotation = -ui_state.sm["carState"].steeringAngleDeg * self._steering_wheel_angle_filter.update(
+      ui_state.started and ui_state.received_since_started("carState")
+    )
+    destination = rl.Rectangle(center_x, center_y, wheel.width, wheel.height)
+    origin = rl.Vector2(wheel.width / 2, wheel.height / 2)
+
+    wheel_tint = rl.Color(255, 255, 255, 153)
+    rl.draw_texture_pro(wheel, rl.Rectangle(0, 0, wheel.width, wheel.height), destination, origin, rotation, wheel_tint)
+    if ui_state.status in (UIStatus.ENGAGED, UIStatus.LAT_ONLY):
+      rl.draw_texture_pro(self._steering_wheel_highlight, rl.Rectangle(0, 0, wheel.width, wheel.height), destination, origin,
+                          rotation, wheel_tint)
