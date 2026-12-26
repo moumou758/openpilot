@@ -165,9 +165,9 @@ class DeveloperUiRenderer(Widget):
       #self.lead_speed_elem.update(sm, ui_state.is_metric),
       #self.rel_dist_elem.update(sm, ui_state.is_metric),
       self.egpu_elem.update(sm, ui_state.chestnut_state),
+      self.cpu_temp_max_elem.update(sm, ui_state.is_metric),
       self.memory_elem.update(sm, ui_state.is_metric),
       self.storage_elem.update(sm, ui_state.is_metric),
-      self.cpu_temp_max_elem.update(sm, ui_state.is_metric),
     ]
 
     # Add torque-specific elements if using torque control
