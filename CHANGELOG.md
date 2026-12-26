@@ -1,3 +1,16 @@
+sunnypilot Version 2026.002.000 (2026-12-26)
+========================
+* 修改说明：
+  * 此版本仅限C3XL使用
+  * 同步 sp master 至20261225更新
+  * 同步Dzid26 dev版本特斯拉方向混控
+  * 同步onemiless的更新，使用Tesla的红绿灯数据-测试
+  * 同步onemiless的更新，使用Tesla的数据自动调整限速-测试
+  * 抄了DP代码进行汉化，onroad界面提醒可能局部还会有“ ? ”
+  * 调整onroad增加显示置信球 小方向盘 时间同步后进行显示
+  * 调整onroad底部显示数据，Home页增加 行驶/设置 模式按钮
+  * 连接wifi时显示ipv4地址，系统时间同步后Home页显示时间
+
 sunnypilot Version 2026.002.000 (2026-06-28)
 ========================
 * What's Changed (sunnypilot/sunnypilot)
