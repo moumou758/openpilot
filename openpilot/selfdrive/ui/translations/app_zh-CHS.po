@@ -86,7 +86,7 @@ msgstr "同意"
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "Alongside this path, lane lines are displayed in white and road edges are displayed in red."
-msgstr "在此路径旁，车道线以白色显示，道路边缘以 红色显示。"
+msgstr "在此路径旁， 车道线以白色显示，道路边缘以红色显示。"
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
 msgid "Always-On Driver Monitoring"
@@ -2471,7 +2471,7 @@ msgid "Right & Bottom"
 msgstr "右侧及底部"
 
 msgid "Scan"
-msgstr "搜索"
+msgstr "刷新"
 
 msgid "Scan the QR code to login to your GitHub account"
 msgstr "扫描二维码绑定GitHub账号"
@@ -2481,7 +2481,7 @@ msgstr ""
 "扫描二维码访问赞助者页面"
 
 msgid "Scanning..."
-msgstr "搜索网络中..."
+msgstr "刷新中..."
 
 msgid "Search your vehicle"
 msgstr "搜索您的车型"
@@ -2589,6 +2589,16 @@ msgstr ""
 "在（激进）模式下，sunnypilot会更贴近前车跟车，并以更果断的方式加速至最高设定速度。"
 "<br>（从容）模式会让驾驶模型自行决定车速，不受最高设定速度限制。"
 "<br>推荐使用（从容）模式。 在支持的车型上，可以通过方向盘上的跟车距离按键循环切换这些驾驶风格。"
+
+#: openpilot/selfdrive/ui/layouts/settings/toggles.py
+msgid ""
+"Standard is recommended. Aggressive follows closer, with firmer gas and braking. "
+"Relaxed follows at the same distance as Standard, with gentler acceleration. "
+"On supported cars, you can cycle through these personalities with your steering wheel distance button."
+msgstr ""
+"推荐使用[标准]模式。 [激进]模式跟车距离更近，加速和制动更果断。\n "
+"[从容]模式跟车距离与[标准]模式相同，但加速更平缓。\n "
+"在支持的车型上，你可以通过方向盘上的跟车距离按钮循环切换这些模式。"
 
 msgid "Start Download"
 msgstr "开始下载"
@@ -3041,3 +3051,177 @@ msgid ""
 msgstr ""
 "sunnypilot将直接从盲区传感器读取盲区监测信息，适用于有盲区雷达但不能正常获取盲区信号的车辆。 "
 "本功能在车速高于 7 mph（11 km/h）时生效。 此为Alpha功能，使用风险自负。"
+
+msgid "Green: Steering + Speed"
+msgstr "绿色：转向 + 车速控制"
+
+msgid "Cyan: Steering Only (MADS)"
+msgstr "青色：仅转向控制（MADS）"
+
+msgid "Purple: Speed Only"
+msgstr "紫色：仅车速控制"
+
+msgid "Welcome to sunnypilot"
+msgstr "欢迎使用sunnypilot"
+
+msgid "Let's review the functionality and limitations of sunnypilot before getting started."
+msgstr "在开始使用前，请先了解 sunnypilot 的功能与限制。"
+
+msgid "Help improve driver monitoring by sharing your driver camera data with comma for the training data set."
+msgstr "通过共享驾驶员摄像头数据给comma用于 训练数据集，帮助改进驾驶员监测功能。"
+
+msgid "Congratulations! You have completed sunnypilot training."
+msgstr "恭喜！您已完成sunnypilot培训。"
+
+msgid "This guide can be replayed at any time from Device settings."
+msgstr "您可以随时在“设备”菜单中重新播放本培训指南。"
+
+msgid "Learn more at docs.sunnypilot.ai and community.sunnypilot.ai."
+msgstr "从docs.sunnypilot.ai 和community.sunnypilot.ai了解更多。"
+
+msgid "What is sunnypilot?"
+msgstr "什么是sunnypilot？"
+
+msgid "sunnypilot is an advanced driver assistance system."
+msgstr "sunnypilot是一套升级版的驾驶辅助系统。"
+
+msgid "This means sunnypilot is designed to work with you, not without you."
+msgstr "这意味着sunnypilot旨在与您协同驾驶，而非自动驾驶。"
+
+msgid "Your attention is required at all times to drive with sunnypilot."
+msgstr "使用sunnypilot时，您必须始终保持注意力集中。"
+
+msgid "sunnypilot uses the road-facing camera to plan the best path to drive."
+msgstr "sunnypilot通过道路摄像头规划最佳行驶路径。"
+
+msgid "sunnypilot can detect 2 cars simultaneously. The second triangle will appear when a cut-in is detected."
+msgstr "sunnypilot可同时检测两辆车。 当检测到车辆切入时，会显示第二个三角形。"
+
+msgid "If no triangle is present, your car may be using its stock ACC system, and some sunnypilot features may not be available."
+msgstr "若未显示三角形，您的车辆可能正在使用 原厂ACC系统，部分sunnypilot功能不可用。"
+
+msgid "Engaging and controlling sunnypilot"
+msgstr "开启与控制sunnypilot"
+
+msgid "sunnypilot is controlled using your car's cruise control and lane-keep inputs."
+msgstr "sunnypilot通过车辆的巡航开关与车道保持开关进行控制。"
+
+msgid "Engage sunnypilot"
+msgstr "开启sunnypilot"
+
+msgid "Press “SET” to start steering and speed control together."
+msgstr "按下“SET”以同时启动转向与车速控制。"
+
+msgid "On some cars, turning on cruise control or pressing the lane-keep button starts steering only."
+msgstr "在部分车型上，打开巡航开关 或按下车道保持键仅启动转向功能。"
+
+msgid "Screen borders show active controls: green for both, cyan for steering only, and purple for speed only."
+msgstr "屏幕边框颜色表示当前激活的功能： 绿色为转向+车速控制  青色为仅转向控制 紫色为仅车速控制。"
+
+msgid "MADS Steering"
+msgstr "全时车道保持-MADS"
+
+msgid "Modular Assistive Driving System (MADS) is enabled by default in sunnypilot."
+msgstr "sunnypilot默认开启全时车道保持-MADS。"
+
+msgid "MADS keeps steering assistance independent of cruise control. Customize it anytime in Settings > Steering > Customize MADS."
+msgstr "全时车道保持-MADS使转向辅助独立于车速控制。 您可随时在“设置 > 转向 > 自定义MADS”中 进行配置。"
+
+msgid "Tap the status preview to continue"
+msgstr "点击状态预览以继续"
+
+msgid "sunnypilot monitors your awareness through the device's driver-facing camera."
+msgstr "sunnypilot通过设备的驾驶员摄像头 监测您的注意力状态。"
+
+msgid "If sunnypilot senses that your eyes aren't on the road, the system will go through a series of alerts and actions."
+msgstr "若sunnypilot检测到您的视线未注视道路， 系统将发出一系列警报并采取相应措施。"
+
+msgid "If you are distracted, sunnypilot shows escalating alerts and locks you out from engaging."
+msgstr "若检测到分心，sunnypilot会逐步升级警报， 并暂时禁止开启辅助驾驶功能。"
+
+msgid "On cars where sunnypilot controls speed, persistent distraction will begin decelerating the vehicle."
+msgstr "在由sunnypilot控制车速的车型上， 持续分心将导致车辆开始减速。"
+
+msgid "Speed Control"
+msgstr "车速控制"
+
+msgid "If you see a triangle under the car ahead, sunnypilot manages speed."
+msgstr "若前车下方显示三角形， 表示sunnypilot正在控制车速。"
+
+msgid "It may slow for red lights and stop signs, but it may not stop."
+msgstr "系统可能会对红灯和停车标志减速， 但不一定会完全停车。"
+
+msgid "If you never see one, your car's own cruise control manages speed."
+msgstr "若始终未看到该三角形， 则由车辆自身的巡航功能控制车速。"
+
+msgid "It won't stop for them. Always be ready to brake."
+msgstr "它不会对此类情况停车，请随时准备制动。"
+
+msgid "How to change lanes with sunnypilot"
+msgstr "如何使用sunnypilot进行变道"
+
+msgid "If you are traveling above 20 mph (32 km/h) with steering active, sunnypilot can perform a lane change."
+msgstr "当车速高于20 mph（32km/h）且转向功能激活时， sunnypilot可执行变道操作。"
+
+msgid "Keep in mind that it is not capable of checking if a lane change is safe. This is your job."
+msgstr "请注意，系统无法判断变道是否安全，这需由您确认。"
+
+msgid "Once initiated, sunnypilot will change lanes regardless if another vehicle is present."
+msgstr "一旦启动，即使相邻车道有其他车辆，sunnypilot 仍会执行变道。"
+
+msgid "With sunnypilot steering active (including MADS), turn on your signal and check your surroundings."
+msgstr "在sunnypilot转向功能激活时 （包括使用全时车道保持-MADS）， 打开转向灯并观察周围环境。"
+
+msgid "When it's safe, gently nudge the steering wheel towards your desired lane."
+msgstr "确认安全后，轻轻向目标车道方向推动方向盘。"
+
+msgid "The sequence of turn signal and wheel nudge will prompt sunnypilot to change lanes."
+msgstr "“转向灯+方向盘轻推”的操作组合将触发 sunnypilot进行变道操作。"
+
+msgid "How to disengage sunnypilot"
+msgstr "如何退出sunnypilot"
+
+msgid "Press the brake pedal or your car's cancel button to disengage speed control."
+msgstr "踩下制动踏板或按下车辆的取消键， 可退出车速控制。"
+
+msgid "When you brake, steering may stay on, turn off, or pause until you release the brake."
+msgstr "制动时，转向功能可能保持开启、关闭或暂停， 直到您松开制动踏板。"
+
+msgid "This depends on your car and MADS settings."
+msgstr "具体取决于您的车型与全时车道保持（MADS） 选项中的设置。"
+
+msgid "sunnypilot will not recognize scenarios like construction zones, close cut-ins, or pedestrians."
+msgstr "sunnypilot无法识别施工区域、近距离切入车辆 或行人等场景。"
+
+msgid "Read more at docs.sunnypilot.ai and docs.comma.ai/limitations."
+msgstr "从docs.sunnypilot.ai  与 docs.comma.ai/limitations了解更多。"
+
+msgid "Disengage sunnypilot"
+msgstr "退出sunnypilot"
+
+msgid "You can override the accelerator, brake, and steering at any time."
+msgstr "您可随时手动覆盖加速、制动与转向操作。"
+
+msgid "Braking or pressing cancel disengages speed control."
+msgstr "制动或按下取消键将退出车速控制。"
+
+msgid "Steering may stay on, depending on your car and MADS settings."
+msgstr "根据车型与全时车道保持（MADS）设置， 转向功能可能仍保持开启。"
+
+msgid "Let's review. sunnypilot can:"
+msgstr "回顾：sunnypilot可以做到："
+
+msgid "Plan a driving path and assist steering via MADS."
+msgstr "规划行驶路径，并通过MADS进行辅助转向。"
+
+msgid "Maintain a maximum speed on supported cars."
+msgstr "在支持的车型上维持最高车速。"
+
+msgid "Maintain a safe distance from a lead car on supported cars."
+msgstr "在支持的车型上保持与前车的安全距离。"
+
+msgid "sunnypilot cannot:"
+msgstr "sunnypilot无法做到："
+
+msgid "Stop reliably for red lights and stop signs."
+msgstr "在红灯与停车标志前可靠停车。"
