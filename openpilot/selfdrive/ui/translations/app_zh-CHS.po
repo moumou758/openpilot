@@ -50,7 +50,7 @@ msgstr "<br><br>转向延迟校准已完成 {}%。"
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "A driver assistance system is not a self-driving car."
-msgstr "驾驶辅助系统不是自动驾驶汽车。"
+msgstr "辅助驾驶系统并不能自动驾驶。"
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "A green border will appear around the screen whenever openpilot is engaged."
@@ -128,7 +128,7 @@ msgstr "在继续之前，请确认以下内容："
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "Begin Training"
-msgstr "开始训练"
+msgstr "开始培训"
 
 #: openpilot/selfdrive/ui/widgets/pairing_dialog.py
 msgid "Bookmark connect.comma.ai to your home screen to use it like an app"
@@ -316,7 +316,7 @@ msgstr "启用网络共享"
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
 msgid "Enable driver monitoring even when sunnypilot is not engaged."
-msgstr "即使未启用 sunnypilot 也启用驾驶员监控。"
+msgstr "即使未启用sunnypilot也启用驾驶员监控。"
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
 msgid "Enable sunnypilot"
@@ -364,7 +364,7 @@ msgstr "完成设置"
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "Finish Training"
-msgstr "完成训练"
+msgstr "完成培训"
 
 #: openpilot/selfdrive/ui/layouts/settings/settings.py
 msgid "Firehose"
@@ -736,7 +736,7 @@ msgstr "查看训练指南"
 
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "Review the rules, features, and limitations of sunnypilot"
-msgstr "再次查看 sunnypilot 的规则、功能与限制"
+msgstr "再次查看sunnypilot的规则、功能与限制"
 
 #: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "SELECT"
@@ -816,7 +816,7 @@ msgstr "点击警报以继续"
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "Tap the brake pedal to continue"
-msgstr "点击刹车踏板以继续"
+msgstr "点击制动踏板以继续"
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "Tap the driver to continue"
@@ -1003,7 +1003,7 @@ msgstr "您必须接受服务条款才能使用sunnypilot。使用前请在 http
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "You must pay attention at all times."
-msgstr "您必须时刻保持注意力集中。"
+msgstr "您必须始终保持注意力集中。"
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "You must stay alert and be ready to retake control of the vehicle at all times."
@@ -1122,7 +1122,7 @@ msgstr "无法使用 sunnypilot"
 
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "sunnypilot requires the device to be mounted within 4° left or right and within 5° up or 9° down."
-msgstr "sunnypilot 要求设备安装在左右 4°、上 5° 或下 9° 以内。"
+msgstr "sunnypilot要求设备安装在左右 4°、上 5° 或下 9° 以内。"
 
 #: openpilot/system/ui/widgets/network.py
 msgid "unmetered"
@@ -1514,7 +1514,7 @@ msgid "The faster you go, the stiffer the steering gets."
 msgstr "车速越高，转向阻尼越硬。"
 
 msgid "MADS Screen Activation"
-msgstr "全时居中（MADS）屏幕激活"
+msgstr "全时车道保持（MADS）屏幕激活"
 
 msgid "3-Finger"
 msgstr "三指"
@@ -1539,7 +1539,7 @@ msgstr ""
 msgid ""
 "Allows the driver to provide limited steering input while openpilot is engaged."
 msgstr ""
-"开启 sunnypilot 时，允许驾驶员进行有限幅度的转向干预。"
+"开启sunnypilot时，允许驾驶员进行有限幅度的转向干预。"
 
 msgid ""
 "Only works above {display_value_coop} {unit}."
@@ -1549,12 +1549,12 @@ msgstr ""
 msgid ""
 "Use a multi-finger press on the infotainment screen to toggle MADS."
 msgstr ""
-"在特斯拉车机屏幕上使用多指同时触摸可切换全时居中（MADS）状态。"
+"在特斯拉车机屏幕上使用多指同时触摸可开关全时车道保持（MADS）功能。"
 
 msgid ""
 "This allows the use of full MADS functionality when enabled."
 msgstr ""
-"开启后，可使用全时居中（MADS）的全部功能。"
+"开启后，可使用全时车道保持（MADS）的全部功能。"
 
 msgid ""
 "Selecting a higher finger count may reduce accidental activations."
@@ -1943,7 +1943,7 @@ msgid ""
 "Enable toggle to allow the model to determine when to use sunnypilot ACC or "
 "sunnypilot End to End Longitudinal."
 msgstr ""
-"启用开关，让模型决定何时使用sunnypilot ACC或sunnypilot端到端纵向控制。"
+"启用开关，让模型决定何时使用sunnypilotACC或sunnypilot端到端纵向控制。"
 
 msgid ""
 "Enables custom tuning for Torque lateral control. Modifying Lateral "
@@ -2262,7 +2262,7 @@ msgid "Models"
 msgstr "模型"
 
 msgid "Modular Assistive Driving System (MADS)"
-msgstr "全时车道居中控制 (MADS)"
+msgstr "全时车道保持 (MADS)"
 
 msgid "Near"
 msgstr "附近"
@@ -2462,7 +2462,7 @@ msgid "Restore Settings"
 msgstr "恢复设置"
 
 msgid "Review the rules, features, and limitations of sunnypilot"
-msgstr "查看 sunnypilot 的使用规则，以及其功能和限制"
+msgstr "查看sunnypilot的使用规则，以及其功能和限制"
 
 msgid "Right"
 msgstr "右侧"
@@ -2618,7 +2618,7 @@ msgid ""
 "sunnypilot Longitudinal Control must be available and "
 "enabled for your vehicle to use this feature."
 msgstr ""
-"要使用此功能，您的车辆必须启用 sunnypilot 纵向控制功能。"
+"要使用此功能，您的车辆必须启用sunnypilot纵向控制功能。"
 
 msgid ""
 "sunnypilot will allow some Toyota/Lexus cars to "
@@ -2658,7 +2658,7 @@ msgstr "重置操作无法撤销。请谨慎选择。"
 msgid ""
 "This feature can only be used with sunnypilot longitudinal control enabled."
 msgstr ""
-"此功能仅在启用 sunnypilot 纵向控制时可用。"
+"此功能仅在启用sunnypilot纵向控制时可用。"
 
 msgid ""
 "This feature defaults to OFF, and does not allow selection due to vehicle "
@@ -2758,7 +2758,7 @@ msgid ""
 "visibility of the toggles; it does not change the actual enabled/disabled "
 "state."
 msgstr ""
-"切换高级 sunnypilot 控件的显示状态。<br>此操作仅 "
+"切换高级sunnypilot控件的显示状态。<br>此操作仅 "
 "改变控件的可见性，并不会实际启用或禁用对应功能。"
 
 msgid "Toggle with Main Cruise"
@@ -3000,7 +3000,7 @@ msgid ""
 "sunnypilot is continuously calibrating, resetting is rarely required. "
 "Resetting calibration will restart sunnypilot if the car is powered on."
 msgstr ""
-"sunnypilot 会持续进行校准，因此很少需要重置。 "
+"sunnypilot会持续进行校准，因此很少需要重置。 "
 "如果车辆电源已开启，重置校准需要重新启动 sunnypilot"
 
 msgid ""
@@ -3008,7 +3008,7 @@ msgid ""
 "Firehose Mode allows you to maximize your training data uploads to improve "
 "openpilot's driving models. More data means bigger models, which means better driving."
 msgstr ""
-"sunnypilot 通过观察人类（比如你）驾驶来学习开车。\n\n"
+"sunnypilot通过观察人类（比如你）驾驶来学习开车。\n\n"
 "Firehose允许你最大化训练数据上传量，从而改进 openpilot 的驾驶模型。 "
 "数据越多，模型越大，驾驶表现越好。"
 
