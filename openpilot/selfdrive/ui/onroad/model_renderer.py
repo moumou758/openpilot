@@ -35,7 +35,7 @@ class LeadVehicle:
 
 
 class ModelRenderer(Widget, ChevronMetrics, ModelRendererSP):
-  LANE_LINE_WIDTHS = (0.025, 0.025, 0.025, 0.025)
+  LANE_LINE_WIDTHS = (0.025, 0.05, 0.05, 0.025)
   ROAD_EDGE_WIDTH = 0.025
 
   def __init__(self):
