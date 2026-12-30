@@ -3225,3 +3225,156 @@ msgstr "sunnypilot无法做到："
 
 msgid "Stop reliably for red lights and stop signs."
 msgstr "在红灯与停车标志前可靠停车。"
+
+msgid "Allow"
+msgstr "允许"
+
+msgid "Allow phones to connect to this device over Bluetooth."
+msgstr "允许手机通过蓝牙连接到本设备。"
+
+msgid "Bluetooth"
+msgstr "蓝牙"
+
+msgid "Bluetooth did not start"
+msgstr "蓝牙未启动"
+
+msgid "Bluetooth is off. Turn Bluetooth on to connect a phone."
+msgstr "蓝牙已关闭。请开启蓝牙以连接手机。"
+
+msgid "Check that both screens show the same code, then tap Allow"
+msgstr "确认两块屏幕显示相同的验证码，然后点击“允许”"
+
+msgid "Code {}\nIs the same code on your phone?"
+msgstr "验证码 {}\n您手机上的验证码是否相同？"
+
+msgid "Connect a phone to {}"
+msgstr "将手机连接至 {}"
+
+msgid "Connect phone"
+msgstr "连接手机"
+
+msgid "Connecting phone"
+msgstr "正在连接手机"
+
+msgid "Deny"
+msgstr "拒绝"
+
+msgid "Open the sunnylink app and tap Connect phone"
+msgstr "打开 sunnylink 应用并点击“连接手机”"
+
+msgid "Phone connected."
+msgstr "手机已连接。"
+
+msgid "Phone not connected."
+msgstr "手机未连接。"
+
+msgid "Phone not connected: 8 phones are already connected. Remove one first."
+msgstr "手机未连接：已连接 8 部手机，请先移除一部。"
+
+msgid "Phone not connected: Allow was not tapped in time."
+msgstr "手机未连接：未及时点击“允许”。"
+
+msgid "Phone not connected: the phone disconnected."
+msgstr "手机未连接：手机已断开连接。"
+
+msgid "Phone not connected: too many wrong codes. Try again."
+msgstr "手机未连接：验证码错误次数过多，请重试。"
+
+msgid "Remove"
+msgstr "移除"
+
+msgid "Remove \"{}\"?"
+msgstr "移除“{}”？"
+
+msgid "Scan the QR code on the right"
+msgstr "扫描右侧二维码"
+
+msgid "Scan the QR code on the right, or type {}"
+msgstr "扫描右侧二维码，或输入 {}"
+
+msgid "Starting Bluetooth"
+msgstr "正在启动蓝牙"
+
+msgid "The connect window timed out. Try again."
+msgstr "连接窗口已超时，请重试。"
+
+msgid "The device key is unavailable. Reboot and try again."
+msgstr "设备密钥不可用。请重启后重试。"
+
+msgid "Time left {}:{:02d}"
+msgstr "剩余时间 {}:{:02d}"
+
+msgid "{} connected"
+msgstr "已连接 {} 部"
+
+msgid "8 phones already connected"
+msgstr "已连接 8 部手机"
+
+msgid "allow\nthis phone"
+msgstr "允许\n此手机"
+
+msgid "allow not tapped in time"
+msgstr "未及时点击“允许”"
+
+msgid "bluetooth"
+msgstr "蓝牙"
+
+msgid "bluetooth did not start"
+msgstr "蓝牙未启动"
+
+msgid "connect phone"
+msgstr "连接手机"
+
+msgid "connect timed out"
+msgstr "连接超时"
+
+msgid "connecting phone"
+msgstr "正在连接手机"
+
+msgid "deny"
+msgstr "拒绝"
+
+msgid "device key unavailable"
+msgstr "设备密钥不可用"
+
+msgid "expires in"
+msgstr "有效期剩余"
+
+msgid "no phones connected yet"
+msgstr "尚未连接手机"
+
+msgid "none connected"
+msgstr "未连接"
+
+msgid "phone connected"
+msgstr "手机已连接"
+
+msgid "phone disconnected"
+msgstr "手机已断开连接"
+
+msgid "phone not connected"
+msgstr "手机未连接"
+
+msgid "phones"
+msgstr "手机"
+
+msgid "remove"
+msgstr "移除"
+
+msgid "same code on your phone?"
+msgstr "手机上的验证码相同吗？"
+
+msgid "scan or type"
+msgstr "扫描或输入"
+
+msgid "slide to remove"
+msgstr "滑动以移除"
+
+msgid "starting bluetooth"
+msgstr "正在启动蓝牙"
+
+msgid "too many wrong codes"
+msgstr "验证码错误次数过多"
+
+msgid "turn on bluetooth"
+msgstr "请开启蓝牙"
