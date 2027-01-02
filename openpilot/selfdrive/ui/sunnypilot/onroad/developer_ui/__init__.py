@@ -163,7 +163,7 @@ class DeveloperUiRenderer(Widget):
     elements = [
       #self.a_ego_elem.update(sm, ui_state.is_metric),
       #self.lead_speed_elem.update(sm, ui_state.is_metric),
-      #self.rel_dist_elem.update(sm, ui_state.is_metric),
+      self.rel_dist_elem.update(sm, ui_state.is_metric, bottom_bar=True),
       self.egpu_elem.update(sm, ui_state.chestnut_state),
       self.cpu_temp_max_elem.update(sm, ui_state.is_metric),
       self.memory_elem.update(sm, ui_state.is_metric),
@@ -217,6 +217,10 @@ class DeveloperUiRenderer(Widget):
 
     rl.draw_text_ex(self._font_bold, element.label_text, rl.Vector2(start_x, y - font_size // 2), font_size, 0, rl.WHITE)
     value_x = start_x + element.label_width
+    if element.value_align_right:
+      actual_width = (sum(measure_text_cached(self._font_bold, text, font_size, 0).x for text, _ in element.value_parts)
+                      if element.value_parts is not None else measure_text_cached(self._font_bold, element.val_text, font_size, 0).x)
+      value_x += element.val_width - actual_width
     if element.value_parts is None:
       rl.draw_text_ex(self._font_bold, element.val_text, rl.Vector2(value_x, y - font_size // 2), font_size, 0, element.color)
     else:

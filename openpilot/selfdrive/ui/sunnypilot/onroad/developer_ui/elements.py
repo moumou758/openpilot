@@ -29,6 +29,8 @@ class UiElement:
   unit_width: float = 0.0
   total_width: float = 0.0
   value_parts: list[tuple[str, rl.Color]] | None = None
+  value_width_reference: str | None = None
+  value_align_right: bool = False
 
   def measure(self, font, font_size: int):
     self.label_text = f"{self.label} " if self.label else ""
@@ -36,8 +38,10 @@ class UiElement:
     self.unit_text = f" {self.unit}" if self.unit else ""
 
     self.label_width = measure_text_cached(font, self.label_text, font_size, 0).x
-    self.val_width = (sum(measure_text_cached(font, text, font_size, 0).x for text, _ in self.value_parts)
-              if self.value_parts is not None else measure_text_cached(font, self.val_text, font_size, 0).x)
+    self.val_width = (measure_text_cached(font, self.value_width_reference, font_size, 0).x
+          if self.value_width_reference is not None else
+          sum(measure_text_cached(font, text, font_size, 0).x for text, _ in self.value_parts)
+          if self.value_parts is not None else measure_text_cached(font, self.val_text, font_size, 0).x)
     self.unit_width = measure_text_cached(font, self.unit_text, font_size, 0).x if self.unit else 0
 
     self.total_width = self.label_width + self.val_width + self.unit_width
@@ -93,11 +97,22 @@ class RelDistElement(LeadInfoElement):
   def __init__(self):
     self.unit = "m"
 
-  def update(self, sm, is_metric: bool) -> UiElement:
-    lead_status, lead_d_rel, _ = self.get_lead_status(sm)
-    value = f"{lead_d_rel:.0f}" if lead_status else "-"
+  def update(self, sm, is_metric: bool, bottom_bar: bool = False) -> UiElement:
+    lead_status, lead_d_rel, _ = self.get_lead_status(sm) if sm.valid['radarState'] else (False, 0.0, 0.0)
     color = self.get_lead_color(lead_d_rel) if lead_status else rl.WHITE
-    return UiElement(value, "DIST.", self.unit, color)
+    self.unit = "m" if is_metric else "ft"
+    distance_factor = 1.0 if is_metric else CV.METER_TO_FOOT
+
+    if bottom_bar:
+      converted_distance = round(max(0.0, lead_d_rel) * distance_factor)
+      distance = f"{converted_distance}" if lead_status else "-"
+      value_parts = [(distance, color), (f" {self.unit}", rl.WHITE)]
+      value = "".join(text for text, _ in value_parts)
+      return UiElement(value, "", "", color, value_parts=value_parts,
+               value_width_reference=f"000 {self.unit}", value_align_right=True)
+
+    value = f"{max(0.0, lead_d_rel) * distance_factor:.0f}" if lead_status else "-"
+    return UiElement(value, "", self.unit, color)
 
 
 class RelSpeedElement(LeadInfoElement):
